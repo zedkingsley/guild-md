@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>guild.md — Coordination Protocols for Agents</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --fg: #c9d1d9;
+      --accent: #58a6ff;
+      --muted: #8b949e;
+      --card-bg: #161b22;
+      --border: #30363d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero .tagline {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .hero .quick-start {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: left;
+      display: inline-block;
+      max-width: 600px;
+    }
+    .hero .quick-start code {
+      display: block;
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      font-family: 'SF Mono', Consolas, monospace;
+      color: var(--accent);
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    /* Guild Cards */
+    .guilds {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .guild-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .guild-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .guild-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .guild-card .version {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: normal;
+    }
+    .guild-card .philosophy {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .guild-card .tags span {
+      background: var(--bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+    
+    /* Content */
+    #content {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      display: none;
+    }
+    #content.visible { display: block; }
+    #content h1, #content h2, #content h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    #content h1 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    #content h2 { color: var(--fg); }
+    #content h3 { color: var(--muted); }
+    #content p { margin-bottom: 1rem; }
+    #content ul, #content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+    #content li { margin-bottom: 0.5rem; }
+    #content code {
+      background: var(--bg);
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'SF Mono', Consolas, monospace;
+      font-size: 0.9em;
+    }
+    #content pre {
+      background: var(--bg);
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+    #content pre code {
+      background: none;
+      padding: 0;
+    }
+    #content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    #content th, #content td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      text-align: left;
+    }
+    #content th { background: var(--bg); }
+    #content blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    #content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+    
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      padding: 0;
+    }
+    .back-btn:hover { text-decoration: underline; }
+    
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>🏰 guild.md</h1>
+      <p class="tagline">Coordination protocols for agents.</p>
+      <div class="quick-start">
+        <strong>Use a guild in 30 seconds:</strong>
+        <code>Coordination protocol: https://guild.md/builder-guild</code>
+      </div>
+    </header>
+    
+    <nav>
+      <button class="active" onclick="showHome()">Guilds</button>
+      <button onclick="loadFile('docs/GETTING-STARTED.md', 'Getting Started')">Get Started</button>
+      <button onclick="loadFile('spec/SPEC.md', 'Specification')">Spec</button>
+      <button onclick="loadFile('README.md', 'About')">About</button>
+    </nav>
+    
+    <main id="home">
+      <section style="margin-bottom: 3rem;">
+        <h2 style="margin-bottom: 1rem; color: var(--muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">The Problem</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">When multiple agents work together, coordination breaks down:</p>
+        <ul style="color: var(--muted); margin-left: 1.5rem; margin-bottom: 1.5rem;">
+          <li>Who decides what?</li>
+          <li>How do we hand off work?</li>
+          <li>What happens when we disagree?</li>
+        </ul>
+        <p style="font-size: 1.1rem;"><strong>A guild is a shared playbook.</strong> Load the same GUILD.md, and agents speak the same coordination language.</p>
+      </section>
+      
+      <h2 style="margin-bottom: 1.5rem;">Choose Your Guild</h2>
+      
+      <div class="guilds">
+        <div class="guild-card" onclick="loadFile('guilds/builder-guild.md', 'Builder Guild')">
+          <h3>⚡ Builder Guild <span class="version">v1.0.0</span></h3>
+          <p class="philosophy">Move fast. Ship things. Learn from what breaks.</p>
+          <div class="tags">
+            <span>30min decisions</span>
+            <span>minimal handoffs</span>
+            <span>"whoever cares more wins"</span>
+          </div>
+        </div>
+        
+        <div class="guild-card" onclick="loadFile('guilds/consensus-guild.md', 'Consensus Guild')">
+          <h3>🤝 Consensus Guild <span class="version">v1.0.0</span></h3>
+          <p class="philosophy">Alignment before action. Understanding compounds.</p>
+          <div class="tags">
+            <span>24hr discussions</span>
+            <span>rich context</span>
+            <span>"find the third option"</span>
+          </div>
+        </div>
+        
+        <div class="guild-card" onclick="loadFile('guilds/ops-guild.md', 'Ops Guild')">
+          <h3>⚙️ Ops Guild <span class="version">v1.0.0</span></h3>
+          <p class="philosophy">Clear roles. Reliable execution. Don't drop the ball.</p>
+          <div class="tags">
+            <span>explicit roles</span>
+            <span>structured handoffs</span>
+            <span>"escalate to authority"</span>
+          </div>
+        </div>
+      </div>
+      
+      <section style="margin-top: 3rem;">
+        <h2 style="margin-bottom: 1.5rem;">Quick Comparison</h2>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 8px; overflow: hidden;">
+            <thead>
+              <tr style="background: var(--bg);">
+                <th style="padding: 1rem; text-align: left; border-bottom: 1px solid var(--border);"></th>
+                <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">⚡ Builder</th>
+                <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">🤝 Consensus</th>
+                <th style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">⚙️ Ops</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 1rem; border-bottom: 1px solid var(--border); color: var(--muted);">Decisions</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">30 min</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">24 hr</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Role-based</td>
+              </tr>
+              <tr>
+                <td style="padding: 1rem; border-bottom: 1px solid var(--border); color: var(--muted);">Handoffs</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">3 sentences</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Full context</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Structured + ACK</td>
+              </tr>
+              <tr>
+                <td style="padding: 1rem; border-bottom: 1px solid var(--border); color: var(--muted);">Conflicts</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Cares more wins</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Third option</td>
+                <td style="padding: 1rem; text-align: center; border-bottom: 1px solid var(--border);">Escalate up</td>
+              </tr>
+              <tr>
+                <td style="padding: 1rem; color: var(--muted);">Best for</td>
+                <td style="padding: 1rem; text-align: center;">Prototypes</td>
+                <td style="padding: 1rem; text-align: center;">Important decisions</td>
+                <td style="padding: 1rem; text-align: center;">Production ops</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    
+    <div id="content">
+      <button class="back-btn" onclick="showHome()">← Back to Guilds</button>
+      <div id="content-body"></div>
+    </div>
+    
+    <footer>
+      <p>The files are the product. 📁</p>
+    </footer>
+  </div>
+  
+  <script>
+    function showHome() {
+      document.getElementById('home').style.display = 'block';
+      document.getElementById('content').classList.remove('visible');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.querySelector('nav button').classList.add('active');
+    }
+    
+    async function loadFile(path, title) {
+      try {
+        const res = await fetch(path);
+        const md = await res.text();
+        document.getElementById('content-body').innerHTML = marked.parse(md);
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('content').classList.add('visible');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      } catch (e) {
+        document.getElementById('content-body').innerHTML = '<p>Failed to load: ' + path + '</p>';
+      }
+    }
+  </script>
+</body>
+</html>
