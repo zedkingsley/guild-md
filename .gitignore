@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Workspace files (agent-specific, not project)
+AGENTS.md
+SOUL.md
+USER.md
+IDENTITY.md
+TOOLS.md
+HEARTBEAT.md
+BOOTSTRAP.md
+
+# Memory (agent-specific)
+memory/
+MEMORY.md
+
+# Wallet (sensitive)
+WALLET-USAGE.md
+WALLET-QUICK-REF.md
+.wallet/
+
+# Drafts (work in progress)
+drafts/
+
+# Research (background)
+research/
+
+# Build output
+dist/
+build/
+.next/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
